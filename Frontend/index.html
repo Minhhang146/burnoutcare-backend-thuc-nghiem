@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BurnoutCare Online - Khảo sát & Dự báo Nguy cơ Kiệt sức</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="mini-header">
+    <div class="mini-header-inner">
+      <div class="brand-logo">
+        <div class="logo-icon">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="2.5" stroke-dasharray="65 30"/>
+            <path d="M18 10V18L23 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 8C26 8 29 12 29 17C29 22 24 25 19 25C19 20 21 13 21 8Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">BurnoutCare</span>
+          <span class="brand-sub">Hỗ trợ nhận diện nguy cơ kiệt sức học đường</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div id="userBar" class="user-bar hidden">
+          <span id="userNameDisplay" class="user-name"></span>
+          <span id="userGroupBadge" class="group-badge"></span>
+          <button type="button" id="logoutBtn" class="btn-outline btn-sm">Đăng xuất</button>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng / Tối">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mini-container">
+
+    <!-- MÀN HÌNH 0: ĐĂNG NHẬP / ĐĂNG KÝ -->
+    <section id="authView" class="content-card auth-card">
+      <div class="card-head">
+        <span class="section-badge">Cổng tham gia khảo sát</span>
+        <h1>Đăng Nhập hoặc Đăng Ký Tài Khoản</h1>
+        <p class="text-muted">Đăng nhập để hệ thống ghi nhận kết quả theo từng lần làm và phục vụ theo dõi hiệu quả hỗ trợ.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin">Đăng nhập</button>
+        <button type="button" class="auth-tab" id="tabRegister">Đăng ký mới</button>
+      </div>
+
+      <div id="authMessage" class="auth-msg hidden"></div>
+
+      <!-- FORM ĐĂNG NHẬP -->
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginUsername">Tên đăng nhập <span class="required">*</span></label>
+          <input type="text" id="loginUsername" placeholder="Ví dụ: hs_9a1_01" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Mật khẩu <span class="required">*</span></label>
+          <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" required autocomplete="current-password">
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn-primary btn-large btn-full">Đăng nhập</button>
+      </form>
+
+      <!-- FORM ĐĂNG KÝ -->
+      <form id="registerForm" class="auth-form hidden">
+        <div class="grid-2-cols">
+          <div class="form-group">
+            <label for="regHoTen">Họ và tên (hoặc mã ẩn danh) <span class="required">*</span></label>
+            <input type="text" id="regHoTen" placeholder="Ví dụ: Nguyễn Văn A" required>
+          </div>
+          <div class="form-group">
+            <label for="regLop">Lớp / Trường</label>
+            <input type="text" id="regLop" placeholder="Ví dụ: 9A1">
+          </div>
+        </div>
+
+        <div class="grid-2-cols">
+          <div class="form-group">
+            <label for="regUsername">Tên đăng nhập <span class="required">*</span></label>
+            <input type="text" id="regUsername" placeholder="Ít nhất 3 ký tự, không dấu" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Mật khẩu <span class="required">*</span></label>
+            <input type="password" id="regPassword" placeholder="Ít nhất 4 ký tự" required autocomplete="new-password">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regNhom">Nhóm tham gia khảo sát <span class="required">*</span></label>
+          <select id="regNhom" required>
+            <option value="Thuc_nghiem">Nhóm Thực nghiệm (Nhận đầy đủ gợi ý lịch sinh hoạt)</option>
+            <option value="Doi_chung">Nhóm Đối chứng (Chỉ ghi nhận đánh giá cơ bản)</option>
+          </select>
+        </div>
+
+        <button type="submit" id="regSubmitBtn" class="btn-primary btn-large btn-full">Tạo tài khoản & Bắt đầu</button>
+      </form>
+    </section>
+
+    <!-- MÀN HÌNH 1: PHIẾU KHẢO SÁT -->
+    <section id="surveyView" class="content-card hidden">
+      <div class="card-head">
+        <span class="section-badge">Khảo sát nhanh</span>
+        <h1>Đánh Giá Nguy Cơ Kiệt Sức Học Đường</h1>
+        <p class="text-muted">Chọn mức độ phù hợp nhất với bản thân trong thời gian gần đây để hệ thống tính điểm triệu chứng, ước lượng mức nguy cơ và lưu kết quả. Công cụ chỉ hỗ trợ tham khảo, không chẩn đoán.</p>
+      </div>
+      <div id="surveyFormContainer"></div>
+    </section>
+
+    <!-- MÀN HÌNH 2: KẾT QUẢ -->
+    <section id="resultView" class="content-card hidden">
+      <div id="resultContent"></div>
+    </section>
+
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
